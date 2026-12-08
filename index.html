@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6JZQ3ElV94dC2G1dYeNERmpeLNXGPHcx+Yz8x+Sj0TQ='; style-src 'sha256-kcOxRe2R2mVCTvXmuy5dOQy0DGbK0UaJyHwP2JkoNhw='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Painel TI | Demo</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;color:#e5edf8;background:#090f1d;--muted:#a6b4c9;--cyan:#67e8f9;--line:#26364e;--card:#111c30}
+*{box-sizing:border-box}body{margin:0} [hidden]{display:none!important}
+button,input,select{font:inherit} button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+h1,h2,h3,p{margin:0}p{color:var(--muted);line-height:1.55}h1{font-size:clamp(1.6rem,4vw,2.25rem);margin-bottom:.4rem}
+.login{min-height:100svh;display:grid;place-items:center;padding:1rem;background:radial-gradient(ellipse at 50% 30%,#163553,transparent 55%),linear-gradient(140deg,#070c15,#111d34)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem}.login .card{width:min(100%,420px);padding:2rem;box-shadow:0 24px 80px #0007}
+.mark{display:grid;place-items:center;width:44px;height:44px;background:#163448;border-radius:12px;color:var(--cyan);font-weight:800;margin-bottom:1rem}
+form{display:grid;gap:.8rem;margin-top:1.2rem}label{display:grid;gap:.35rem;font-size:.9rem}input,select{min-width:0;width:100%;padding:.65rem;background:#090f1d;border:1px solid var(--line);border-radius:8px;color:inherit}
+button{border:1px solid var(--line);border-radius:9px;background:#18263c;padding:.6rem .9rem}
+.primary{background:var(--cyan);color:#08202d;border-color:transparent;font-weight:750}.note{margin-top:.9rem;font-size:.86rem}.error{color:#fda4af}
+.shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.25rem;padding:1rem}
+aside{position:sticky;top:1rem;min-height:calc(100svh - 2rem);align-self:start;display:flex;flex-direction:column;gap:1rem}nav{display:grid;gap:.4rem}nav button{text-align:left;border-color:transparent;background:transparent}nav button:hover,nav button[aria-current=page]{background:#1a344b;color:var(--cyan)}.profile{margin-top:auto;border-top:1px solid var(--line);padding-top:1rem}.profile button{margin-top:.6rem}
+main{min-width:0;padding:.75rem 0}header{display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:1.2rem}.badge{display:inline-block;color:#9bf7e0;background:#123a3a;border-radius:999px;padding:.3rem .65rem;font-size:.8rem;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:.8rem;margin-bottom:1rem}.metric{display:block;font-size:1.65rem;color:var(--cyan);margin:.3rem 0}.blocks{display:grid;gap:1rem}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:.65rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.85rem}
+details summary{cursor:pointer;font-weight:700}details p{margin-top:.55rem}.inline{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));align-items:end}.settings-title{color:var(--cyan)}.status{margin-top:.5rem;color:#9bf7e0}#ranking{padding-left:1.5rem;margin-bottom:0}#ranking li{padding:.45rem}.shift{margin:0}.shift span{display:block;margin:.45rem 0}
+@media(max-width:680px){.shell{grid-template-columns:1fr;gap:.3rem}aside{position:static;min-height:0}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{text-align:center;padding:.6rem .2rem}.profile{display:flex;align-items:center;justify-content:space-between}.profile button{margin:0}header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<section id="login" class="login">
+<div class="card">
+<div class="mark" aria-hidden="true">TI</div>
+<h1>Painel TI</h1><p>Acesso à demonstração</p>
+<form id="login-form">
+<label>Usuário<input id="user" autocomplete="off" required></label>
+<label>Senha de demonstração<input id="password" type="password" autocomplete="off" required></label>
+<button class="primary">Entrar</button>
+</form>
+<p id="login-error" class="error note" role="alert" hidden>Use as credenciais de demonstração indicadas abaixo.</p>
+<p class="note">Usuário <strong>demo</strong> · Senha <strong>PainelDemo2026</strong></p>
+<button id="quick" class="note" type="button">Entrar como visitante</button>
+</div>
+</section>
+<div id="panel" class="shell" hidden>
+<aside class="card">
+<div><div class="mark" aria-hidden="true">TI</div><strong>Painel TI</strong><p>Central de tecnologia</p></div>
+<nav aria-label="Seções do painel">
+<button data-page="overview" aria-current="page">Visão geral</button><button data-page="technicians">Técnicos</button><button data-page="settings">Configurações</button>
+</nav>
+<div class="profile"><p>Visitante demo</p><button id="logout">Sair</button></div>
+</aside>
+<main>
+<header><div><h1 id="heading" tabindex="-1">Visão geral</h1><p id="subtitle">Indicadores e atividades da equipe.</p></div><span class="badge">Dados fictícios</span></header>
+<section id="overview">
+<div class="grid">
+<div class="card"><p>Chamados resolvidos</p><strong class="metric">86</strong><p>Período demonstrativo</p></div>
+<div class="card"><p>Em atendimento</p><strong class="metric">12</strong><p>Fila de suporte</p></div>
+<div class="card"><p>Técnicos em atividade</p><strong class="metric">3</strong><p>Equipe simulada</p></div>
+</div>
+<div class="card scroll"><h2>Chamados recentes</h2>
+<table><thead><tr><th>Chamado</th><th>Categoria</th><th>Situação</th></tr></thead><tbody>
+<tr><td>DEMO-001</td><td>Ajuste de relatório de exemplo</td><td>Resolvido</td></tr>
+<tr><td>DEMO-002</td><td>Revisão de cadastro de teste</td><td>Em atendimento</td></tr>
+<tr><td>DEMO-003</td><td>Orientação sobre painel de exemplo</td><td>Na fila</td></tr>
+</tbody></table></div>
+</section>
+<section id="technicians" hidden>
+<div class="grid">
+<details class="card"><summary>Alex Exemplo</summary><strong class="metric">34</strong><p>Histórico simulado de atendimentos de sistemas e relatórios.</p></details>
+<details class="card"><summary>Bia Exemplo</summary><strong class="metric">29</strong><p>Histórico simulado de suporte funcional.</p></details>
+<details class="card"><summary>Caio Exemplo</summary><strong class="metric">23</strong><p>Histórico simulado de atendimento operacional.</p></details>
+</div>
+<div class="blocks">
+<div class="card"><h2>Ranking</h2><ol id="ranking"><li>Alex Exemplo · 34 resolvidos</li><li>Bia Exemplo · 29 resolvidos</li><li>Caio Exemplo · 23 resolvidos</li></ol></div>
+<div class="card"><h2>Escala de sobreaviso</h2><p>Exemplo de programação semanal</p>
+<div class="scroll"><table><thead><tr><th>Turno</th><th>Segunda</th><th>Terça</th><th>Quarta</th><th>Quinta</th><th>Sexta</th><th>Sábado</th><th>Domingo</th></tr></thead><tbody><tr><th>Dia</th><td>Alex</td><td>Bia</td><td>Caio</td><td>Alex</td><td>Bia</td><td>Caio</td><td>Sem plantão</td></tr><tr><th>Noite</th><td>Bia</td><td>Caio</td><td>Alex</td><td>Bia</td><td>Caio</td><td>Alex</td><td>Sem plantão</td></tr></tbody></table></div></div>
+</div>
+</section>
+<section id="settings" class="blocks" hidden>
+<div class="card"><h2 class="settings-title">Simular cadastro</h2><p>Escolha um perfil fictício e veja como ele aparece na lista. A simulação é apagada ao sair ou recarregar.</p>
+<form id="settings-form" class="inline">
+<label>Nome de exemplo<select id="example-name"><option>Dani Exemplo</option><option>Eva Exemplo</option><option>Fábio Exemplo</option></select></label>
+<label>Perfil<select id="example-role"><option>Visualizador</option><option>Técnico</option><option>Administrador demo</option></select></label>
+<button class="primary">Adicionar perfil fictício</button>
+</form><p id="notice" class="status" role="status"></p></div>
+<div class="card scroll"><h2>Usuários cadastrados</h2>
+<table><thead><tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Ações</th></tr></thead><tbody id="profiles"><tr><td>Visitante demo</td><td>demo</td><td>Visualizador</td><td>Perfil de acesso à demo</td></tr></tbody></table></div>
+</section>
+</main>
+</div>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const buttons = Array.from(document.querySelectorAll("[data-page]"));
+const pages = {
+  overview: ["Visão geral", "Indicadores e atividades da equipe."],
+  technicians: ["Dashboard Técnicos", "Desempenho individual, ranking e sobreaviso."],
+  settings: ["Configurações", "Visualize usuários e simule a gestão de perfis."]
+};
+function showPage(key) {
+  for (const button of buttons) {
+    const active = button.dataset.page === key;
+    get(button.dataset.page).hidden = !active;
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  }
+  [get("heading").textContent, get("subtitle").textContent] = pages[key];
+  get("heading").focus();
+}
+function enterDemo() {
+  get("login-form").reset();
+  get("login-error").hidden = true;
+  get("login").hidden = true;
+  get("panel").hidden = false;
+  showPage("overview");
+}
+get("login-form").addEventListener("submit", event => {
+  event.preventDefault();
+  if (get("user").value.trim() === "demo" && get("password").value === "PainelDemo2026") enterDemo();
+  else {
+    get("login-error").hidden = false;
+    get("password").value = "";
+    get("password").focus();
+  }
+});
+get("quick").addEventListener("click", enterDemo);
+for (const button of buttons) button.addEventListener("click", () => showPage(button.dataset.page));
+get("logout").addEventListener("click", () => {
+  get("profiles").querySelectorAll("[data-sample]").forEach(row => row.remove());
+  get("settings-form").reset();
+  get("notice").textContent = "";
+  get("panel").hidden = true;
+  get("login").hidden = false;
+  get("user").focus();
+});
+get("settings-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = get("example-name").value;
+  const username = "demo-" + (get("example-name").selectedIndex + 1);
+  const role = get("example-role").value;
+  const existing = Array.from(get("profiles").rows).find(row => row.dataset.sample === username);
+  if (existing) {
+    existing.cells[2].textContent = role;
+    get("notice").textContent = "Perfil fictício atualizado nesta sessão.";
+    return;
+  }
+  const row = get("profiles").insertRow();
+  row.dataset.sample = username;
+  for (const value of [name, username, role]) row.insertCell().textContent = value;
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "Remover";
+  remove.setAttribute("aria-label", "Remover " + name);
+  remove.addEventListener("click", () => {
+    row.remove();
+    get("notice").textContent = "Perfil fictício removido.";
+    get("example-name").focus();
+  });
+  row.insertCell().append(remove);
+  get("notice").textContent = "Perfil fictício adicionado nesta sessão.";
+});
+</script>
+</body>
+</html>
