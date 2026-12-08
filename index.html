@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6JZQ3ElV94dC2G1dYeNERmpeLNXGPHcx+Yz8x+Sj0TQ='; style-src 'sha256-kcOxRe2R2mVCTvXmuy5dOQy0DGbK0UaJyHwP2JkoNhw='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-km2Ax0NboCnM34z7dksqNXSKnzyNE18r9t7N5IdNbL0='; style-src 'sha256-M9KafN9R0sEXbAog30GfBD1GuTklJakvIbHtsjvPlhM='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Painel TI | Demo</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,sans-serif;color:#e5edf8;background:#090f1d;--muted:#a6b4c9;--cyan:#67e8f9;--line:#26364e;--card:#111c30}
@@ -22,6 +22,25 @@ main{min-width:0;padding:.75rem 0}header{display:flex;justify-content:space-betw
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:.8rem;margin-bottom:1rem}.metric{display:block;font-size:1.65rem;color:var(--cyan);margin:.3rem 0}.blocks{display:grid;gap:1rem}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:.65rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.85rem}
 details summary{cursor:pointer;font-weight:700}details p{margin-top:.55rem}.inline{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));align-items:end}.settings-title{color:var(--cyan)}.status{margin-top:.5rem;color:#9bf7e0}#ranking{padding-left:1.5rem;margin-bottom:0}#ranking li{padding:.45rem}.shift{margin:0}.shift span{display:block;margin:.45rem 0}
 @media(max-width:680px){.shell{grid-template-columns:1fr;gap:.3rem}aside{position:static;min-height:0}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{text-align:center;padding:.6rem .2rem}.profile{display:flex;align-items:center;justify-content:space-between}.profile button{margin:0}header{flex-wrap:wrap}}
+
+#technicians .card{background:linear-gradient(145deg,#142138,#101a2c);box-shadow:0 8px 25px #050a1550}
+#technicians details{border-top:2px solid #377b9d}#technicians details:hover{border-color:#67e8f9}
+#ranking{display:grid;gap:.5rem;padding:0;list-style:none;counter-reset:ranking}
+#ranking li{counter-increment:ranking;display:flex;align-items:center;gap:.65rem;background:#0b1425;border:1px solid var(--line);border-radius:10px}
+#ranking li::before{content:counter(ranking);display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:#21405a;color:var(--cyan);font-weight:750}
+#ranking li:first-child::before{background:#463519;color:#fde68a}
+.calendar-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.calendar-header h2 span{color:#facc69}.calendar-header p{text-transform:capitalize}
+.calendar-controls{display:flex;gap:.35rem}.calendar-controls button{font-size:1.3rem;line-height:1;padding:.45rem .7rem}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem}
+.weekday{text-align:center;color:var(--muted);font-size:.75rem;text-transform:uppercase;font-weight:700;padding:.25rem 0}
+.calendar-day{min-width:0;min-height:108px;padding:.55rem;border-radius:12px;background:#0c1628;border:1px solid #2a3a54}
+.calendar-date{display:block;font-size:.78rem;font-weight:750;padding-bottom:.35rem;margin-bottom:.35rem;border-bottom:1px solid #2a3a54}
+.calendar-shift{display:flex;justify-content:space-between;gap:.25rem;border:1px solid;border-radius:6px;font-size:.72rem;line-height:1.25;padding:.25rem .35rem;margin-top:.3rem;flex-wrap:wrap}
+.calendar-shift strong{color:#f1f5f9}.day-shift{background:#402f1e;border-color:#644a28;color:#fcd477}.night-shift{background:#22244a;border-color:#43477e;color:#c6c6ff}
+.calendar-day.off{background:#291d3d;border-color:#704a95}.calendar-day.off p{color:#e0baff;font-size:.74rem}
+@media(max-width:1120px){.calendar-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.weekday,.calendar-gap{display:none}}
+@media(max-width:850px){.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -70,8 +89,16 @@ details summary{cursor:pointer;font-weight:700}details p{margin-top:.55rem}.inli
 </div>
 <div class="blocks">
 <div class="card"><h2>Ranking</h2><ol id="ranking"><li>Alex Exemplo · 34 resolvidos</li><li>Bia Exemplo · 29 resolvidos</li><li>Caio Exemplo · 23 resolvidos</li></ol></div>
-<div class="card"><h2>Escala de sobreaviso</h2><p>Exemplo de programação semanal</p>
-<div class="scroll"><table><thead><tr><th>Turno</th><th>Segunda</th><th>Terça</th><th>Quarta</th><th>Quinta</th><th>Sexta</th><th>Sábado</th><th>Domingo</th></tr></thead><tbody><tr><th>Dia</th><td>Alex</td><td>Bia</td><td>Caio</td><td>Alex</td><td>Bia</td><td>Caio</td><td>Sem plantão</td></tr><tr><th>Noite</th><td>Bia</td><td>Caio</td><td>Alex</td><td>Bia</td><td>Caio</td><td>Alex</td><td>Sem plantão</td></tr></tbody></table></div></div>
+<div class="card calendar">
+<div class="calendar-header">
+  <div><h2>Escala de sobreaviso <span aria-hidden="true">☆</span></h2><p id="calendar-month" aria-live="polite"></p></div>
+  <div class="calendar-controls">
+    <button id="previous-month" type="button" aria-label="Mês anterior">‹</button>
+    <button id="next-month" type="button" aria-label="Próximo mês">›</button>
+  </div>
+</div>
+<div class="calendar-grid" id="calendar-grid" aria-label="Escala mensal demonstrativa"></div>
+</div>
 </div>
 </section>
 <section id="settings" class="blocks" hidden>
@@ -157,6 +184,71 @@ get("settings-form").addEventListener("submit", event => {
   row.insertCell().append(remove);
   get("notice").textContent = "Perfil fictício adicionado nesta sessão.";
 });
+
+const week = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+const demoTeam = ["Alex", "Bia", "Caio"];
+let calendarMonth = new Date(Date.UTC(2026, 11, 1));
+
+function drawCalendar() {
+  const year = calendarMonth.getUTCFullYear();
+  const month = calendarMonth.getUTCMonth();
+  const grid = get("calendar-grid");
+  grid.replaceChildren();
+  get("calendar-month").textContent = new Intl.DateTimeFormat("pt-BR", {
+    month: "long", year: "numeric", timeZone: "UTC"
+  }).format(calendarMonth);
+
+  for (const label of week) {
+    const weekday = document.createElement("span");
+    weekday.className = "weekday";
+    weekday.textContent = label;
+    weekday.setAttribute("aria-hidden", "true");
+    grid.append(weekday);
+  }
+  const offset = (calendarMonth.getUTCDay() + 6) % 7;
+  for (let index = 0; index < offset; index++) {
+    const gap = document.createElement("span");
+    gap.className = "calendar-gap";
+    gap.setAttribute("aria-hidden", "true");
+    grid.append(gap);
+  }
+
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  for (let day = 1; day <= lastDay; day++) {
+    const weekday = (offset + day - 1) % 7;
+    const card = document.createElement("article");
+    card.className = "calendar-day";
+    const date = document.createElement("time");
+    date.className = "calendar-date";
+    date.dateTime = new Date(Date.UTC(year, month, day)).toISOString().slice(0, 10);
+    date.textContent = week[weekday] + " · " + String(day).padStart(2, "0");
+    card.append(date);
+    if (weekday === 6) {
+      card.classList.add("off");
+      const notice = document.createElement("p");
+      notice.textContent = "Sem plantão";
+      card.append(notice);
+    } else {
+      for (const [index, label, style] of [[0, "☀ Dia", "day-shift"], [1, "☾ Noite", "night-shift"]]) {
+        const shift = document.createElement("div");
+        shift.className = "calendar-shift " + style;
+        const name = document.createElement("strong");
+        name.textContent = demoTeam[(day + index) % demoTeam.length];
+        shift.append(label, name);
+        card.append(shift);
+      }
+    }
+    grid.append(card);
+  }
+}
+
+for (const [id, offset] of [["previous-month", -1], ["next-month", 1]]) {
+  get(id).addEventListener("click", () => {
+    calendarMonth.setUTCMonth(calendarMonth.getUTCMonth() + offset);
+    drawCalendar();
+  });
+}
+drawCalendar();
 </script>
 </body>
 </html>
