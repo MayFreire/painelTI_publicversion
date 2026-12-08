@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-km2Ax0NboCnM34z7dksqNXSKnzyNE18r9t7N5IdNbL0='; style-src 'sha256-UCj7D/dokjchsWQVtJDpDWuT04nuSNArD8p6Ibbc1QY='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-km2Ax0NboCnM34z7dksqNXSKnzyNE18r9t7N5IdNbL0='; style-src 'sha256-A9qFG5BrO+R4dLk/lLGiiJmelw9K+JifOoQBm9ONcV4='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Painel TI | Demo</title>
 <style>
 :root{color-scheme:dark;font:16px system-ui,sans-serif;color:#e5edf8;background:#090f1d;--muted:#a6b4c9;--cyan:#67e8f9;--line:#26364e;--card:#111c30}
@@ -48,11 +48,11 @@ details summary{cursor:pointer;font-weight:700}details p{margin-top:.55rem}.inli
 .trend-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin-top:1rem}
 .trend-chart>div{display:grid;justify-items:center;gap:.35rem;font-size:.8rem;color:var(--muted)}
 .trend-chart strong{color:var(--cyan)}
-.trend-chart meter{writing-mode:vertical-lr;direction:rtl;width:min(65%,2.2rem);height:8rem}
-.dashboard-charts meter{appearance:none;background:transparent}
-.dashboard-charts meter::-webkit-meter-bar{background:#24334a;border:0;border-radius:6px}
-.dashboard-charts meter::-webkit-meter-optimum-value{background:#55d9eb;border-radius:6px}
-.dashboard-charts meter::-moz-meter-bar{background:#55d9eb;border-radius:6px}
+.trend-bar{width:min(65%,2.2rem);height:8rem}
+.chart-bar{display:block;overflow:hidden;border-radius:5px}
+.bar-track{fill:#24334a}
+.bar-fill{fill:#55d9eb}
+.handling-meter .bar-fill{fill:#a6a0ff}
 .status-chart{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem;margin-top:1rem}
 .status-ring{display:grid;place-content:center;text-align:center;width:7rem;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#111c30 70%,transparent 72%),conic-gradient(#55d9eb 0 83.495%,#a6a0ff 83.495% 95.146%,#f6c66b 95.146% 100%)}
 .status-ring strong{font-size:1.4rem}.status-ring span{font-size:.72rem;color:var(--muted)}
@@ -61,9 +61,7 @@ details summary{cursor:pointer;font-weight:700}details p{margin-top:.55rem}.inli
 .resolved{background:#55d9eb}.handling{background:#a6a0ff}.queued{background:#f6c66b}
 .productivity-legend{display:flex;flex-wrap:wrap;gap:.7rem}.productivity-chart{display:grid;gap:.5rem}
 .productivity-row{display:grid;grid-template-columns:2.7rem minmax(0,1fr) auto;align-items:center;gap:.5rem;font-size:.8rem}
-.productivity-row meter{display:block;width:100%;height:.55rem;margin:.2rem 0}
-.handling-meter::-webkit-meter-optimum-value{background:#a6a0ff!important}
-.handling-meter::-moz-meter-bar{background:#a6a0ff!important}
+.productivity-row .chart-bar{width:100%;height:.55rem;margin:.2rem 0}
 @media(max-width:850px){.dashboard-charts{grid-template-columns:1fr}}
 </style>
 </head>
@@ -103,12 +101,12 @@ details summary{cursor:pointer;font-weight:700}details p{margin-top:.55rem}.inli
 <h2>Evolução geral dos chamados</h2>
 <p>Chamados resolvidos por mês</p>
 <div class="trend-chart">
-<div><strong>42</strong><meter min="0" max="100" value="42" aria-label="Mai: 42 resolvidos"></meter><span>Mai</span></div>
-<div><strong>56</strong><meter min="0" max="100" value="56" aria-label="Jun: 56 resolvidos"></meter><span>Jun</span></div>
-<div><strong>49</strong><meter min="0" max="100" value="49" aria-label="Jul: 49 resolvidos"></meter><span>Jul</span></div>
-<div><strong>68</strong><meter min="0" max="100" value="68" aria-label="Ago: 68 resolvidos"></meter><span>Ago</span></div>
-<div><strong>63</strong><meter min="0" max="100" value="63" aria-label="Set: 63 resolvidos"></meter><span>Set</span></div>
-<div><strong>86</strong><meter min="0" max="100" value="86" aria-label="Out: 86 resolvidos"></meter><span>Out</span></div>
+<div><strong>42</strong><svg class="chart-bar trend-bar" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Mai: 42 resolvidos"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="58" width="100" height="42"/></svg><span>Mai</span></div>
+<div><strong>56</strong><svg class="chart-bar trend-bar" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Jun: 56 resolvidos"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="44" width="100" height="56"/></svg><span>Jun</span></div>
+<div><strong>49</strong><svg class="chart-bar trend-bar" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Jul: 49 resolvidos"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="51" width="100" height="49"/></svg><span>Jul</span></div>
+<div><strong>68</strong><svg class="chart-bar trend-bar" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Ago: 68 resolvidos"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="32" width="100" height="68"/></svg><span>Ago</span></div>
+<div><strong>63</strong><svg class="chart-bar trend-bar" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Set: 63 resolvidos"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="37" width="100" height="63"/></svg><span>Set</span></div>
+<div><strong>86</strong><svg class="chart-bar trend-bar" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Out: 86 resolvidos"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="14" width="100" height="86"/></svg><span>Out</span></div>
 </div>
 </section>
 <section class="card">
@@ -123,9 +121,9 @@ details summary{cursor:pointer;font-weight:700}details p{margin-top:.55rem}.inli
 <p>Chamados por técnico</p>
 <ul class="chart-legend productivity-legend"><li><i class="resolved"></i>Resolvidos</li><li><i class="handling"></i>Em atendimento</li></ul>
 <div class="productivity-chart">
-<div class="productivity-row"><strong>Alex</strong><div><meter class="resolved-meter" min="0" max="40" value="34" aria-label="Alex: 34 resolvidos"></meter><meter class="handling-meter" min="0" max="40" value="5" aria-label="Alex: 5 em atendimento"></meter></div><span>34 / 5</span></div>
-<div class="productivity-row"><strong>Bia</strong><div><meter class="resolved-meter" min="0" max="40" value="29" aria-label="Bia: 29 resolvidos"></meter><meter class="handling-meter" min="0" max="40" value="4" aria-label="Bia: 4 em atendimento"></meter></div><span>29 / 4</span></div>
-<div class="productivity-row"><strong>Caio</strong><div><meter class="resolved-meter" min="0" max="40" value="23" aria-label="Caio: 23 resolvidos"></meter><meter class="handling-meter" min="0" max="40" value="3" aria-label="Caio: 3 em atendimento"></meter></div><span>23 / 3</span></div>
+<div class="productivity-row"><strong>Alex</strong><div><svg class="chart-bar resolved-meter" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Alex: 34 resolvidos"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="0" width="85" height="100"/></svg><svg class="chart-bar handling-meter" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Alex: 5 em atendimento"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="0" width="12.5" height="100"/></svg></div><span>34 / 5</span></div>
+<div class="productivity-row"><strong>Bia</strong><div><svg class="chart-bar resolved-meter" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Bia: 29 resolvidos"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="0" width="72.5" height="100"/></svg><svg class="chart-bar handling-meter" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Bia: 4 em atendimento"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="0" width="10" height="100"/></svg></div><span>29 / 4</span></div>
+<div class="productivity-row"><strong>Caio</strong><div><svg class="chart-bar resolved-meter" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Caio: 23 resolvidos"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="0" width="57.5" height="100"/></svg><svg class="chart-bar handling-meter" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Caio: 3 em atendimento"><rect class="bar-track" width="100" height="100"/><rect class="bar-fill" x="0" y="0" width="7.5" height="100"/></svg></div><span>23 / 3</span></div>
 </div>
 </section>
 </div>
